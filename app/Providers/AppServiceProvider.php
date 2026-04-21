@@ -19,6 +19,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        \Illuminate\Support\Facades\View::composer(
+            'layouts.partials.header',
+            \App\Http\View\Composers\CategoryComposer::class
+        );
     }
 }
